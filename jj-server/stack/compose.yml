@@ -21,6 +21,8 @@ services:
     profiles: ["tunnel"]
     restart: unless-stopped
     command: tunnel --no-autoupdate run
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # ให้ tunnel เรียก sshd ของ VM ได้
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?ใส่ TUNNEL_TOKEN ใน .env}
     networks: [proxy]

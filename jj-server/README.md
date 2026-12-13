@@ -25,6 +25,9 @@ cd /srv/jj/stack && docker compose up -d
 เปิดจากข้างนอกโดยไม่เปิด port: สร้าง Cloudflare Tunnel (Zero Trust), ใส่ token ใน `stack/.env`
 แล้วรัน `docker compose --profile tunnel up -d` ชี้ hostname ของแต่ละโปรเจกต์ไปที่ `http://caddy:80`
 
+## 3.1) SSH จากข้างนอกผ่าน Cloudflare Tunnel
+ดู `docs/ssh-tunnel.md` (ไม่เปิด port, ต้องผ่านล็อกอินอีเมลของ Cloudflare Access ก่อน แล้วค่อยใช้ SSH key)
+
 ## 4) เพิ่มโปรเจกต์ (ทีละโปรเจกต์)
 ```bash
 /srv/jj/bin/new-project.sh dcs ghcr.io/jj/dcs:latest 8080 dcs.example.com

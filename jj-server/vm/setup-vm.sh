@@ -30,6 +30,7 @@ systemctl reload ssh || systemctl reload sshd
 # 3) Firewall: SSH + HTTP จาก LAN เท่านั้น (ถ้าใช้ Cloudflare Tunnel ไม่ต้องเปิด port เพิ่ม)
 ufw default deny incoming && ufw default allow outgoing
 ufw allow 22/tcp && ufw allow 80/tcp
+ufw allow from 172.16.0.0/12 to any port 22 proto tcp   # cloudflared (container) -> sshd
 ufw --force enable
 
 # 4) โครงโฟลเดอร์
