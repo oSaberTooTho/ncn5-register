@@ -1,0 +1,21 @@
+services:
+  app:
+    image: ${IMAGE}
+    container_name: ${PROJECT}-app
+    restart: unless-stopped
+    env_file: [.env]
+    volumes:
+      - ./data:/data
+    networks: [proxy, default]
+    mem_limit: ${MEM_LIMIT:-256m}
+    cpus: ${CPUS:-0.5}
+    pids_limit: 200
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    # ไม่มี ports: ทางเข้าผ่าน Caddy เท่านั้น
+networks:
+  proxy:
+    external: true
