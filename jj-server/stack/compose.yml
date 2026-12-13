@@ -1,0 +1,34 @@
+# ทางเข้ากลาง: Caddy (HTTP ภายใน) + cloudflared (เปิดเฉพาะเมื่อใส่ TUNNEL_TOKEN)
+# เริ่ม: docker compose up -d            (เฉพาะ Caddy ใช้ใน LAN)
+#        docker compose --profile tunnel up -d   (เพิ่ม Cloudflare Tunnel)
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports: ["80:80"]
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./proxy/sites:/etc/caddy/sites:ro
+      - caddy_data:/data
+    networks: [proxy]
+    mem_limit: 128m
+    cpus: 0.5
+    security_opt: ["no-new-privileges:true"]
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?ใส่ TUNNEL_TOKEN ใน .env}
+    networks: [proxy]
+    mem_limit: 128m
+    cpus: 0.5
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  caddy_data:
+networks:
+  proxy:
+    external: true
